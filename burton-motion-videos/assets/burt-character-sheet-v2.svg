@@ -1,0 +1,210 @@
+<svg viewBox="0 0 1600 980" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Georgia, serif">
+  <defs>
+    <clipPath id="bodyClip"><ellipse cx="0" cy="0" rx="78" ry="88"/></clipPath>
+
+    <!-- ===== RIG: shared base (wings + body + stripes + bow tie) ===== -->
+    <g id="wings">
+      <ellipse cx="-58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(-32 -58 -70)"/>
+      <ellipse cx="58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(32 58 -70)"/>
+    </g>
+    <g id="body">
+      <ellipse cx="0" cy="0" rx="78" ry="88" fill="#FFE3A8"/>
+      <g clip-path="url(#bodyClip)">
+        <rect x="-90" y="26" width="180" height="24" rx="12" fill="#5E6C88" opacity="0.9"/>
+        <rect x="-90" y="62" width="180" height="24" rx="12" fill="#5E6C88" opacity="0.9"/>
+      </g>
+      <path d="M 0,32 L -20,22 L -20,42 Z" fill="#3D4E6C"/>
+      <path d="M 0,32 L 20,22 L 20,42 Z" fill="#3D4E6C"/>
+      <circle cx="0" cy="32" r="5" fill="#5E6C88"/>
+    </g>
+    <g id="antennaeDefault">
+      <path d="M -24,-84 C -30,-104 -44,-110 -50,-118" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M 24,-84 C 30,-104 44,-110 50,-118" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-52" cy="-121" r="7.5" fill="#F5B95F"/>
+      <circle cx="52" cy="-121" r="7.5" fill="#F5B95F"/>
+    </g>
+    <g id="antennaeSprung">
+      <path d="M -22,-84 C -26,-106 -28,-116 -30,-128" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M 22,-84 C 26,-106 28,-116 30,-128" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-31" cy="-131" r="7.5" fill="#F5B95F"/>
+      <circle cx="31" cy="-131" r="7.5" fill="#F5B95F"/>
+    </g>
+    <g id="lenses">
+      <rect x="-56" y="-52" width="50" height="44" rx="16" fill="#FFFFFF" opacity="0.55"/>
+      <rect x="6" y="-52" width="50" height="44" rx="16" fill="#FFFFFF" opacity="0.55"/>
+    </g>
+    <g id="glasses">
+      <rect x="-56" y="-52" width="50" height="44" rx="16" fill="none" stroke="#3D4E6C" stroke-width="4.5"/>
+      <rect x="6" y="-52" width="50" height="44" rx="16" fill="none" stroke="#3D4E6C" stroke-width="4.5"/>
+      <path d="M -6,-32 L 6,-32" stroke="#3D4E6C" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="blush">
+      <circle cx="-52" cy="-8" r="8" fill="#F5A9A0" opacity="0.5"/>
+      <circle cx="52" cy="-8" r="8" fill="#F5A9A0" opacity="0.5"/>
+    </g>
+
+    <!-- ===== faces (eyes + brows + mouth; glasses drawn on top) ===== -->
+    <g id="faceDeadpan">
+      <use xlink:href="#lenses"/>
+      <ellipse cx="-31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <ellipse cx="31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <circle cx="-28" cy="-32" r="2.8" fill="#FFFFFF"/>
+      <circle cx="34" cy="-32" r="2.8" fill="#FFFFFF"/>
+      <use xlink:href="#glasses"/>
+      <path d="M -42,-60 L -20,-60" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 20,-60 L 42,-60" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M -8,-6 L 8,-6" stroke="#3A342C" stroke-width="3.5" stroke-linecap="round"/>
+      <use xlink:href="#blush"/>
+    </g>
+    <g id="faceShocked">
+      <use xlink:href="#lenses"/>
+      <circle cx="-31" cy="-29" r="11.5" fill="#3A342C"/>
+      <circle cx="31" cy="-29" r="11.5" fill="#3A342C"/>
+      <circle cx="-27" cy="-33" r="3.8" fill="#FFFFFF"/>
+      <circle cx="35" cy="-33" r="3.8" fill="#FFFFFF"/>
+      <use xlink:href="#glasses"/>
+      <path d="M -42,-64 Q -31,-70 -20,-64" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 20,-64 Q 31,-70 42,-64" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-2" rx="5.5" ry="7" fill="#3A342C"/>
+      <use xlink:href="#blush"/>
+    </g>
+    <g id="faceSmug">
+      <use xlink:href="#lenses"/>
+      <path d="M -40,-26 A 9,9 0 0 0 -22,-26 Z" fill="#3A342C"/>
+      <path d="M 22,-26 A 9,9 0 0 0 40,-26 Z" fill="#3A342C"/>
+      <use xlink:href="#glasses"/>
+      <path d="M -42,-60 L -20,-60" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 20,-64 L 42,-58" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M -6,-6 Q 4,0 13,-10" stroke="#3A342C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <use xlink:href="#blush"/>
+    </g>
+    <g id="faceHappy">
+      <use xlink:href="#lenses"/>
+      <ellipse cx="-31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <ellipse cx="31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <circle cx="-28" cy="-32" r="2.8" fill="#FFFFFF"/>
+      <circle cx="34" cy="-32" r="2.8" fill="#FFFFFF"/>
+      <use xlink:href="#glasses"/>
+      <path d="M -42,-62 Q -31,-66 -20,-62" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 20,-62 Q 31,-66 42,-62" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M -12,-7 A 12,10 0 0 0 12,-7 Z" fill="#3A342C"/>
+      <ellipse cx="0" cy="-1" rx="5" ry="3" fill="#F5A9A0"/>
+      <use xlink:href="#blush"/>
+    </g>
+
+    <!-- ===== props ===== -->
+    <g id="book">
+      <rect x="-21" y="-15" width="42" height="30" rx="3" fill="#3D4E6C"/>
+      <rect x="-16" y="-10" width="32" height="20" rx="2" fill="#FFF6E5"/>
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#D9C9A8" stroke-width="2.5"/>
+      <line x1="-11" y1="-4" x2="-4" y2="-4" stroke="#D9C9A8" stroke-width="2"/>
+      <line x1="4" y1="-4" x2="11" y2="-4" stroke="#D9C9A8" stroke-width="2"/>
+    </g>
+    <g id="shadow"><ellipse cx="0" cy="122" rx="62" ry="11" fill="#E6D7BC"/></g>
+  </defs>
+
+  <rect width="1600" height="980" fill="#FDF8EE"/>
+  <text x="800" y="54" text-anchor="middle" font-size="30" fill="#3D4E6C" font-weight="bold">Burt — Character Sheet v2 (Storybook)</text>
+
+  <!-- ============ ROW 1: EXPRESSIONS ============ -->
+  <g transform="translate(80,96)">
+    <rect width="440" height="400" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(220,192) scale(0.82)">
+      <use xlink:href="#shadow"/><use xlink:href="#wings"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <ellipse cx="-76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(16 -76 24)"/>
+      <ellipse cx="76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(-16 76 24)"/>
+      <use xlink:href="#faceDeadpan"/>
+    </g>
+    <text x="220" y="360" text-anchor="middle" font-size="21" fill="#3D4E6C" font-weight="bold">Deadpan (default)</text>
+    <text x="220" y="384" text-anchor="middle" font-size="14" fill="#8A7B66">the dry-tutor stare</text>
+  </g>
+  <g transform="translate(580,96)">
+    <rect width="440" height="400" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(220,192) scale(0.82)">
+      <use xlink:href="#shadow"/><use xlink:href="#wings"/><use xlink:href="#antennaeSprung"/><use xlink:href="#body"/>
+      <ellipse cx="-78" cy="10" rx="11" ry="17" fill="#F2C87E" transform="rotate(40 -78 10)"/>
+      <ellipse cx="78" cy="10" rx="11" ry="17" fill="#F2C87E" transform="rotate(-40 78 10)"/>
+      <use xlink:href="#faceShocked"/>
+    </g>
+    <text x="220" y="360" text-anchor="middle" font-size="21" fill="#3D4E6C" font-weight="bold">Shocked</text>
+    <text x="220" y="384" text-anchor="middle" font-size="14" fill="#8A7B66">antennae spring up on the interrupt</text>
+  </g>
+  <g transform="translate(1080,96)">
+    <rect width="440" height="400" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(220,192) scale(0.82)">
+      <use xlink:href="#shadow"/><use xlink:href="#wings"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <ellipse cx="-76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(16 -76 24)"/>
+      <ellipse cx="76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(-16 76 24)"/>
+      <use xlink:href="#faceSmug"/>
+    </g>
+    <text x="220" y="360" text-anchor="middle" font-size="21" fill="#3D4E6C" font-weight="bold">Smug</text>
+    <text x="220" y="384" text-anchor="middle" font-size="14" fill="#8A7B66">when the flaw gets exposed</text>
+  </g>
+
+  <!-- ============ ROW 2: POSES ============ -->
+  <g transform="translate(95,540)">
+    <rect width="330" height="380" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(165,182) scale(0.72) rotate(-6)">
+      <use xlink:href="#shadow" transform="rotate(6)"/><use xlink:href="#wings"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <use xlink:href="#book" transform="translate(-84,62) rotate(-22)"/>
+      <ellipse cx="-62" cy="46" rx="10" ry="16" fill="#F2C87E" transform="rotate(52 -62 46)"/>
+      <ellipse cx="76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(-16 76 24)"/>
+      <use xlink:href="#faceDeadpan"/>
+    </g>
+    <text x="165" y="336" text-anchor="middle" font-size="19" fill="#3D4E6C" font-weight="bold">Hover idle</text>
+    <text x="165" y="360" text-anchor="middle" font-size="13" fill="#8A7B66">book in hand, gentle bob</text>
+  </g>
+  <g transform="translate(455,540)">
+    <rect width="330" height="380" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(155,186) scale(0.72)">
+      <use xlink:href="#shadow"/><use xlink:href="#wings"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <ellipse cx="-76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(16 -76 24)"/>
+      <g transform="translate(58,14) rotate(-38)">
+        <rect x="0" y="-9" width="62" height="18" rx="9" fill="#F2C87E"/>
+        <circle cx="66" cy="0" r="11" fill="#F2C87E"/>
+        <rect x="70" y="-4" width="14" height="8" rx="4" fill="#F2C87E"/>
+      </g>
+      <use xlink:href="#faceDeadpan"/>
+    </g>
+    <text x="165" y="336" text-anchor="middle" font-size="19" fill="#3D4E6C" font-weight="bold">Pointing</text>
+    <text x="165" y="360" text-anchor="middle" font-size="13" fill="#8A7B66">calls out the leap</text>
+  </g>
+  <g transform="translate(815,540)">
+    <rect width="330" height="380" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(165,186) scale(0.72) rotate(4)">
+      <use xlink:href="#shadow" transform="rotate(-4)"/><use xlink:href="#wings"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <ellipse cx="-76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(16 -76 24)"/>
+      <use xlink:href="#faceDeadpan"/>
+      <g transform="translate(50,22) rotate(-62)">
+        <rect x="0" y="-9" width="64" height="18" rx="9" fill="#F2C87E"/>
+      </g>
+      <ellipse cx="31" cy="-32" rx="17" ry="14" fill="#F2C87E" transform="rotate(-18 31 -32)"/>
+    </g>
+    <text x="165" y="336" text-anchor="middle" font-size="19" fill="#3D4E6C" font-weight="bold">Facepalm</text>
+    <text x="165" y="360" text-anchor="middle" font-size="13" fill="#8A7B66">"...orange was their favorite color"</text>
+  </g>
+  <g transform="translate(1175,540)">
+    <rect width="330" height="380" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(165,190) scale(0.72)">
+      <use xlink:href="#shadow"/><use xlink:href="#wings"/><use xlink:href="#antennaeSprung"/><use xlink:href="#body"/>
+      <g transform="translate(-58,6) rotate(-142)">
+        <rect x="0" y="-8" width="55" height="16" rx="8" fill="#F2C87E"/>
+        <circle cx="59" cy="0" r="10" fill="#F2C87E"/>
+      </g>
+      <g transform="translate(58,6) rotate(-38)">
+        <rect x="0" y="-8" width="55" height="16" rx="8" fill="#F2C87E"/>
+        <circle cx="59" cy="0" r="10" fill="#F2C87E"/>
+      </g>
+      <use xlink:href="#faceHappy"/>
+      <circle cx="-95" cy="-95" r="5" fill="#F5B95F"/>
+      <circle cx="98" cy="-88" r="4" fill="#F5A9A0"/>
+      <circle cx="-70" cy="-125" r="3.5" fill="#5E6C88"/>
+      <circle cx="78" cy="-122" r="5" fill="#F5A9A0"/>
+      <circle cx="0" cy="-140" r="4" fill="#F5B95F"/>
+    </g>
+    <text x="165" y="336" text-anchor="middle" font-size="19" fill="#3D4E6C" font-weight="bold">Celebrate</text>
+    <text x="165" y="360" text-anchor="middle" font-size="13" fill="#8A7B66">"that's how 142s become 170s"</text>
+  </g>
+
+  <text x="800" y="958" text-anchor="middle" font-size="14" fill="#8A7B66">One rig: shared body/wings/antennae symbols + swappable face and arm layers · flat matte palette: #FFE3A8 · #5E6C88 · #3D4E6C · #F2C87E · #F5A9A0</text>
+</svg>

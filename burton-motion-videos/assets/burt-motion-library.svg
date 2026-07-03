@@ -1,0 +1,236 @@
+<svg viewBox="0 0 1600 1060" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Georgia, serif">
+  <style>
+    /* RULE (learned the hard way): CSS animations NEVER sit on a node that carries an
+       SVG transform attribute — CSS transform replaces it. Every animation lives on a
+       dedicated wrapper &lt;g&gt;, static placement stays on inner/outer nodes. */
+    .part { transform-box: fill-box; }
+
+    .bob { animation: bob 2.6s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .wingL { transform-box: fill-box; transform-origin: 88% 92%; animation: flutL .09s ease-in-out infinite alternate; }
+    .wingR { transform-box: fill-box; transform-origin: 12% 92%; animation: flutR .09s ease-in-out infinite alternate; }
+    @keyframes flutL { from { transform: rotate(0deg); } to { transform: rotate(-16deg); } }
+    @keyframes flutR { from { transform: rotate(0deg); } to { transform: rotate(16deg); } }
+
+    .eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 3.4s infinite; }
+    @keyframes blink { 0%,91%,97%,100% { transform: scaleY(1); } 94% { transform: scaleY(0.06); } }
+
+    .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 1.9s cubic-bezier(.36,0,.64,1) infinite; }
+    @keyframes hop {
+      0%,12% { transform: translateY(0) scale(1,1); }
+      18% { transform: translateY(4px) scale(1.06,.92); }
+      38% { transform: translateY(-40px) scale(.97,1.05); }
+      58% { transform: translateY(0) scale(1,1); }
+      64% { transform: translateY(3px) scale(1.08,.9); }
+      72%,100% { transform: translateY(0) scale(1,1); }
+    }
+
+    .palmArm { transform-box: fill-box; transform-origin: 0% 50%; animation: palm 3.2s ease-in-out infinite; }
+    @keyframes palm {
+      0%,15% { transform: rotate(-15deg); }
+      32%,68% { transform: rotate(-110deg); }
+      85%,100% { transform: rotate(-15deg); }
+    }
+    .palmHead { transform-box: fill-box; transform-origin: 50% 80%; animation: palmTilt 3.2s ease-in-out infinite; }
+    @keyframes palmTilt { 0%,15%,85%,100% { transform: rotate(0deg); } 32%,68% { transform: rotate(5deg); } }
+
+    .flyin { animation: flyin 5.4s cubic-bezier(.22,.9,.32,1) infinite; }
+    @keyframes flyin {
+      0% { transform: translate(-250px,-70px) rotate(-9deg); opacity: 0; }
+      8% { opacity: 1; }
+      42% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+      60% { transform: translate(0,-8px) rotate(0deg); }
+      78% { transform: translate(0,0); }
+      92%,100% { transform: translate(0,-6px); opacity: 1; }
+    }
+    .shadowPulse { transform-box: fill-box; transform-origin: 50% 50%; animation: shpulse 2.6s ease-in-out infinite; }
+    @keyframes shpulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.88); opacity: .7; } }
+  </style>
+
+  <defs>
+    <clipPath id="bodyClip"><ellipse cx="0" cy="0" rx="78" ry="88"/></clipPath>
+    <g id="body">
+      <ellipse cx="0" cy="0" rx="78" ry="88" fill="#FFE3A8"/>
+      <g clip-path="url(#bodyClip)">
+        <rect x="-90" y="26" width="180" height="24" rx="12" fill="#5E6C88" opacity="0.9"/>
+        <rect x="-90" y="62" width="180" height="24" rx="12" fill="#5E6C88" opacity="0.9"/>
+      </g>
+      <path d="M 0,32 L -20,22 L -20,42 Z" fill="#3D4E6C"/>
+      <path d="M 0,32 L 20,22 L 20,42 Z" fill="#3D4E6C"/>
+      <circle cx="0" cy="32" r="5" fill="#5E6C88"/>
+    </g>
+    <g id="antennaeDefault">
+      <path d="M -24,-84 C -30,-104 -44,-110 -50,-118" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M 24,-84 C 30,-104 44,-110 50,-118" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-52" cy="-121" r="7.5" fill="#F5B95F"/>
+      <circle cx="52" cy="-121" r="7.5" fill="#F5B95F"/>
+    </g>
+    <g id="antennaeSprung">
+      <path d="M -22,-84 C -26,-106 -28,-116 -30,-128" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M 22,-84 C 26,-106 28,-116 30,-128" stroke="#C9A05C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-31" cy="-131" r="7.5" fill="#F5B95F"/>
+      <circle cx="31" cy="-131" r="7.5" fill="#F5B95F"/>
+    </g>
+    <g id="lenses">
+      <rect x="-56" y="-52" width="50" height="44" rx="16" fill="#FFFFFF" opacity="0.55"/>
+      <rect x="6" y="-52" width="50" height="44" rx="16" fill="#FFFFFF" opacity="0.55"/>
+    </g>
+    <g id="glasses">
+      <rect x="-56" y="-52" width="50" height="44" rx="16" fill="none" stroke="#3D4E6C" stroke-width="4.5"/>
+      <rect x="6" y="-52" width="50" height="44" rx="16" fill="none" stroke="#3D4E6C" stroke-width="4.5"/>
+      <path d="M -6,-32 L 6,-32" stroke="#3D4E6C" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="blush">
+      <circle cx="-52" cy="-8" r="8" fill="#F5A9A0" opacity="0.5"/>
+      <circle cx="52" cy="-8" r="8" fill="#F5A9A0" opacity="0.5"/>
+    </g>
+    <g id="browsFlat">
+      <path d="M -42,-60 L -20,-60" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 20,-60 L 42,-60" stroke="#E8B96F" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="mouthFlat"><path d="M -8,-6 L 8,-6" stroke="#3A342C" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g id="armL"><ellipse cx="-76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(16 -76 24)"/></g>
+    <g id="armR"><ellipse cx="76" cy="24" rx="11" ry="17" fill="#F2C87E" transform="rotate(-16 76 24)"/></g>
+    <g id="shadow"><ellipse cx="0" cy="122" rx="62" ry="11" fill="#E6D7BC"/></g>
+    <!-- static wings for panels that don't flutter -->
+    <g id="wingsStatic">
+      <ellipse cx="-58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(-32 -58 -70)"/>
+      <ellipse cx="58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(32 58 -70)"/>
+    </g>
+    <g id="eyesOpen">
+      <ellipse cx="-31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <ellipse cx="31" cy="-28" rx="8.5" ry="10" fill="#3A342C"/>
+      <circle cx="-28" cy="-32" r="2.8" fill="#FFFFFF"/>
+      <circle cx="34" cy="-32" r="2.8" fill="#FFFFFF"/>
+    </g>
+    <g id="faceShockedFull">
+      <use xlink:href="#lenses"/>
+      <circle cx="-31" cy="-29" r="11.5" fill="#3A342C"/>
+      <circle cx="31" cy="-29" r="11.5" fill="#3A342C"/>
+      <circle cx="-27" cy="-33" r="3.8" fill="#FFFFFF"/>
+      <circle cx="35" cy="-33" r="3.8" fill="#FFFFFF"/>
+      <use xlink:href="#glasses"/>
+      <path d="M -42,-64 Q -31,-70 -20,-64" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M 20,-64 Q 31,-70 42,-64" stroke="#E8B96F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-2" rx="5.5" ry="7" fill="#3A342C"/>
+      <use xlink:href="#blush"/>
+    </g>
+    <g id="faceDeadpanFull">
+      <use xlink:href="#lenses"/>
+      <use xlink:href="#eyesOpen"/>
+      <use xlink:href="#glasses"/>
+      <use xlink:href="#browsFlat"/>
+      <use xlink:href="#mouthFlat"/>
+      <use xlink:href="#blush"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1060" fill="#FDF8EE"/>
+  <text x="800" y="52" text-anchor="middle" font-size="30" fill="#3D4E6C" font-weight="bold">Burt — Motion Library (open in a browser to see them move)</text>
+
+  <!-- 1: HOVER BOB + shadow pulse -->
+  <g transform="translate(80,92)">
+    <rect width="460" height="430" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(230,208) scale(0.8)">
+      <g class="shadowPulse"><use xlink:href="#shadow"/></g>
+      <g class="bob">
+        <use xlink:href="#wingsStatic"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+        <use xlink:href="#armL"/><use xlink:href="#armR"/>
+        <use xlink:href="#faceDeadpanFull"/>
+      </g>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">1 · Hover bob</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">2.6s sine, shadow breathes in counterphase</text>
+  </g>
+
+  <!-- 2: WING FLUTTER -->
+  <g transform="translate(570,92)">
+    <rect width="460" height="430" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(230,208) scale(0.8)">
+      <use xlink:href="#shadow"/>
+      <g class="wingL"><ellipse cx="-58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(-32 -58 -70)"/></g>
+      <g class="wingR"><ellipse cx="58" cy="-70" rx="36" ry="19" fill="#FFFFFF" opacity="0.7" stroke="#E8DFD0" stroke-width="2" transform="rotate(32 58 -70)"/></g>
+      <use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <use xlink:href="#armL"/><use xlink:href="#armR"/>
+      <use xlink:href="#faceDeadpanFull"/>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">2 · Wing flutter</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">90ms alternate, hinged at wing root — pairs with the buzz SFX</text>
+  </g>
+
+  <!-- 3: BLINK -->
+  <g transform="translate(1060,92)">
+    <rect width="460" height="430" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(230,208) scale(0.8)">
+      <use xlink:href="#shadow"/>
+      <use xlink:href="#wingsStatic"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+      <use xlink:href="#armL"/><use xlink:href="#armR"/>
+      <use xlink:href="#lenses"/>
+      <g class="eyes"><use xlink:href="#eyesOpen"/></g>
+      <use xlink:href="#glasses"/>
+      <use xlink:href="#browsFlat"/>
+      <use xlink:href="#mouthFlat"/>
+      <use xlink:href="#blush"/>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">3 · Blink</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">every 3.4s, 100ms squash — never mid-line, time on pauses</text>
+  </g>
+
+  <!-- 4: SHOCKED HOP -->
+  <g transform="translate(80,562)">
+    <rect width="460" height="430" rx="24" fill="#F3EFE2"/>
+    <g transform="translate(230,218) scale(0.78)">
+      <use xlink:href="#shadow"/>
+      <g class="hop">
+        <use xlink:href="#wingsStatic"/><use xlink:href="#antennaeSprung"/><use xlink:href="#body"/>
+        <ellipse cx="-78" cy="10" rx="11" ry="17" fill="#F2C87E" transform="rotate(40 -78 10)"/>
+        <ellipse cx="78" cy="10" rx="11" ry="17" fill="#F2C87E" transform="rotate(-40 78 10)"/>
+        <use xlink:href="#faceShockedFull"/>
+      </g>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">4 · Shocked hop</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">anticipation squash → 40px jump → landing squash, for the interrupt beat</text>
+  </g>
+
+  <!-- 5: FACEPALM -->
+  <g transform="translate(570,562)">
+    <rect width="460" height="430" rx="24" fill="#F7EFE0"/>
+    <g transform="translate(230,218) scale(0.78)">
+      <use xlink:href="#shadow"/>
+      <g class="palmHead">
+        <use xlink:href="#wingsStatic"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+        <use xlink:href="#armL"/>
+        <use xlink:href="#faceDeadpanFull"/>
+      </g>
+      <g class="palmArm">
+        <g transform="translate(50,22)">
+          <rect x="0" y="-9" width="58" height="18" rx="9" fill="#F2C87E"/>
+          <circle cx="60" cy="0" r="12" fill="#F2C87E"/>
+        </g>
+      </g>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">5 · Facepalm</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">arm swings to the lens and holds — lands on the bad logic line</text>
+  </g>
+
+  <!-- 6: FLY-IN + SETTLE -->
+  <g transform="translate(1060,562)">
+    <rect width="460" height="430" rx="24" fill="#F3EFE2"/>
+    <clipPath id="panelClip"><rect x="0" y="0" width="460" height="430" rx="24"/></clipPath>
+    <g clip-path="url(#panelClip)">
+      <g transform="translate(230,218) scale(0.78)">
+        <use xlink:href="#shadow"/>
+        <g class="flyin">
+          <use xlink:href="#wingsStatic"/><use xlink:href="#antennaeDefault"/><use xlink:href="#body"/>
+          <use xlink:href="#armL"/><use xlink:href="#armR"/>
+          <use xlink:href="#faceDeadpanFull"/>
+        </g>
+      </g>
+    </g>
+    <text x="230" y="390" text-anchor="middle" font-size="20" fill="#3D4E6C" font-weight="bold">6 · Fly-in &amp; settle</text>
+    <text x="230" y="414" text-anchor="middle" font-size="13" fill="#8A7B66">enters from off-screen, overshoots, settles into hover — scene entrances</text>
+  </g>
+
+  <text x="800" y="1036" text-anchor="middle" font-size="14" fill="#8A7B66">Wrapper-group rule: CSS keyframes only on dedicated &lt;g&gt; wrappers, never on nodes with SVG transform attributes · combine freely (flutter + bob + blink run together in scenes)</text>
+</svg>

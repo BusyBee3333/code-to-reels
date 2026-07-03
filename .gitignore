@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Render intermediates (frames + working audio are regenerable)
+frames/
+vframes/
+*.wav.tmp
+out.mp4
+motion-test.mp4
+
+# OS
+.DS_Store
+Thumbs.db
