@@ -129,13 +129,27 @@ read the drop-off seconds, target them in the next revision.
 - `scripts/transitions_test.py` — the approved motion test: assembly, morph, slide.
   This is the animation engine pattern.
 - `scripts/sfx_kit.py` — whoosh/pop/thunk/tick/riser/buzz synths + mixdown helper.
+- `scripts/burt_poses_ext.py` — rig extension: `sleepy` + `happy` faces, `rest` arms,
+  drooped antennae, folded wings, and the `zzz()` helper. Same construction rules as
+  the canonical rig; use it when a video needs sleeping/celebrating Burt.
 - `assets/burt-character-sheet-v2.svg` — canonical Burt (3 expressions, 4 poses).
 - `assets/burt-motion-library.svg` — his 6 motions as live CSS animation (browser demo).
 - `assets/burt-wing-buzz.wav` — his buzz loop (mix at ~0.3 gain under everything).
 
 ## Known open items
 
-- Court and desk videos: rebuild from scratch at this standard (museum is the pilot).
-- Desk video needs a **sleeping Burt** (closed eyes + Zzz) — not yet designed.
-- VO recording from Sammy still pending; scripts are written (15 lines, in the old
-  session transcript and recoverable from the user).
+- VO recordings from Sammy still pending. Per-video scripts now live as `vo-script.md`
+  inside each example directory; when audio arrives, follow the VO-integration steps in
+  `references/render-pipeline.md` and re-mix.
+
+## Shipped with this skill (examples/)
+
+- `museum-spot-the-flaw` — the pilot ("might is not must").
+- `museum-after-not-because` — museum scene reused, post hoc argument.
+- `court-vs-jennifer` — courtroom scene (bench, gavel bang, EXHIBIT A tub), ignoring-alternatives.
+- `desk-six-hours` — study desk scene with sleeping Burt, time-vs-focus equivocation.
+- `three-bad-arguments` — ~55s long-form compilation of the three, with cross-scene
+  slides and a unified "Attack the leap." finale.
+- Italic-text scar (add to the cairosvg list): italic serif mis-kerns "f" pairs
+  ("f ocus", "af ter"). Fake italics with `skewX(-8)` on a wrapper `<g>` instead of
+  `font-style="italic"` for any line containing an f-ligature pair.
